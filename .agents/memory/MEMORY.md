@@ -1,0 +1,3 @@
+- [Rolldown binding fix](rolldown-binding.md) — vite 8 rolldown native binding fails until bun install + top-level @rolldown symlink created
+- [Vite Replit startup](vite-replit-startup.md) — must override host/port/strictPort in vite.config.ts or @lovable.dev config causes IPv6/port-scan failures
+- [CollectFlow architecture](collectflow-arch.md) — bun run dev on :5000 (webview), Express API on :3001, Vite proxies /api/* to :3001

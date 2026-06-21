@@ -1,0 +1,36 @@
+Act as a Principal Full-Stack Engineer. I have uploaded a complete React + Tailwind frontend UI built using shadcn/ui components for my invoice collection application, "CollectFlow". 
+
+Analyze the existing UI components and layout routes. Do not alter, degrade, or overwrite the existing visual layout, styling, or frontend UI components. Your objective is to build out the robust full-stack backend infrastructure to make this application completely functional for production.
+
+Execute the following implementation steps:
+
+1. DATABASE SET-UP (POSTGRESQL)
+- Connect Replit's native PostgreSQL database to the application.
+- Create secure database tables mapping to our frontend data needs:
+  * users (id, company_name, business_email, password_hash)
+  * invoices (id, user_id, invoice_number, client_name, client_email, amount, currency, due_date, status ['unpaid', 'paid', 'paused'], current_stage)
+  * sequence_settings (id, user_id, stage_1_days, stage_2_days, stage_3_days, stage_4_days)
+
+2. AUTHENTICATION & SECURITY
+- Implement a robust Node.js (Express) server with secure user authentication (Sign-up, Login, and Session management) matching the login/dashboard portal screens.
+- Ensure proper password hashing using bcrypt.
+
+3. STRIPE WEBHOOK RECEIVER (REAL-TIME STATUSES)
+- Expose a live POST API endpoint at `/api/webhooks/stripe`.
+- Write the logic to parse and verify incoming Stripe webhook payloads.
+- When an 'invoice.paid' event is successfully processed matching an invoice_number, immediately issue a database query to update that specific invoice status row to 'paid' in real-time and halt all future automated communications.
+
+4. AUTOMATED EMAIL ENGINE & BACKGROUND CRON
+- Write a genuine server-side background worker process (using a standard node-cron or set-interval configuration running continuously on the Replit container).
+- Set this engine to run automatically every 24 hours. It must query the database for all 'unpaid' invoices, check their due dates against the current system date, and execute the 4-step reminder drip sequence matching our UI rules:
+  * Stage 1: Pre-Reminder (3 days before due date)
+  * Stage 2: Due Date (Day of due)
+  * Stage 3: Firm Alert (3 days late)
+  * Stage 4: Urgent Escalation (7 days late)
+- Wire up a real email delivery service SDK (such as @resend/node or @sendgrid/mail) within the worker to dynamically format and transmit these reminders to client_email addresses.
+
+5. PORTAL ROUTING WIRING
+- Connect the backend API to the public client payment portal route (`/portal/:id`) so it dynamically fetches live database values for the corresponding invoice ID.
+- Hook up a live Stripe checkout session generation handler behind the "Pay Invoice via Stripe" button to initialize real card payment flows.
+
+Run thorough internal tests across the server routes, compile the project dependencies cleanly, and notify me when the app is fully ready for a production deployment test.
